@@ -89,13 +89,15 @@ class RippingGuide:
     def ripables(self) -> List[Ripable]:
         things_to_rip = []
         for feature in self.features:
-            feature_ripable = Ripable(
-                name=feature['feature_title'],
-                disc_title=feature['title'],
-                disc_chapters=feature['chapters'],
-                file_path=f"{feature['feature_title']}/{feature['filename']}"
-            )
-            things_to_rip.append(feature_ripable)
+            # A disc of just special features may not have a feature.
+            if 'filename' in feature:
+                feature_ripable = Ripable(
+                    name=feature['feature_title'],
+                    disc_title=feature['title'],
+                    disc_chapters=feature['chapters'],
+                    file_path=f"{feature['feature_title']}/{feature['filename']}"
+                )
+                things_to_rip.append(feature_ripable)
             for special_feature in feature.get('special_features', []):
                 special_feature_ripable = Ripable(
                     name=special_feature['special_feature_title'],

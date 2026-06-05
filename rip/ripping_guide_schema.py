@@ -118,12 +118,7 @@ RIPPING_GUIDE_SCHEMA = {
         "$id": "#root/features/items", 
         "title": "Items", 
         "type": "object",
-        "required": [
-          "feature_title",
-          "filename",
-          "title",
-          "chapters"
-        ],
+        "required": ["feature_title"],
         "properties": {
           "feature_title": {
             "$id": "#root/features/items/feature_title", 
