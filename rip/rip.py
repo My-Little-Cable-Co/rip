@@ -10,7 +10,7 @@ from ripping_guide import RippingGuide
 from ripping_guide_creator import RippingGuideCreator
 
 
-DRIVE_PATH_CANDIDATES = ['/dev/rdisk2', '/dev/disk1', '/dev/disk2', '/dev/sr0', '/dev/sr1', '/dev/rdisk0', '/dev/rdisk1']
+DRIVE_PATH_CANDIDATES = ['/dev/rdisk4', '/dev/rdisk2', '/dev/disk1', '/dev/disk2', '/dev/sr0', '/dev/sr1', '/dev/rdisk0', '/dev/rdisk1']
 
 
 class Rip:
