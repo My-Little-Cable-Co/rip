@@ -75,7 +75,7 @@ class Rip:
         subdirectories = f"{disc_id[0:2]}/{disc_id[2:4]}/{disc_id[4:6]}"
         return f"{subdirectories}/{disc_id}.ripping-guide.json"
 
-    def main(self):
+    def main(self, specified_path=None):
         title = """
 
     @@@@@@@            @@@           @@@@@@@   
@@ -104,8 +104,13 @@ class Rip:
         disc_title = None
         autorip = os.environ.get('RIP_AUTORIP', '0') == '1'
 
+        if specified_path is not None:
+            drive_paths = [specified_path]
+        else:
+            drive_paths = DRIVE_PATH_CANDIDATES
+
         print('Gathering disc information, this could take a moment.')
-        for drive_path_candidate in DRIVE_PATH_CANDIDATES:
+        for drive_path_candidate in drive_paths:
             print(f'Looking for a disc in {drive_path_candidate}...')
             result = subprocess.run(['dvd_info', '--json', drive_path_candidate], capture_output=True, text=True)
             if result.stdout and not result.stderr:
