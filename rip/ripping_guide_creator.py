@@ -35,7 +35,7 @@ class RippingGuideCreator:
                 return 'mixture'
             else:
                 print('\nInvalid response.\n')
-                return ask_movie_or_tv()
+                return ask_disc_composition()
         
         data_gathering_method = {
             'movie': self.get_feature_data,
