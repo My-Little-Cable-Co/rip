@@ -58,7 +58,11 @@ class Rip:
         for ripable in ripping_guide.ripables():
             ripable_parent_directories = f"{dvd_rip_dir}/{'/'.join(ripable.file_path.split('/')[0:-1])}"
             Path(ripable_parent_directories).mkdir(parents=True, exist_ok=True)
-            self.handbrake(drive_path, ripable.disc_title, ripable.disc_chapters, f"{dvd_rip_dir}/{ripable.file_path}")
+            ripable_path = Path(f"{dvd_rip_dir}/{ripable.file_path}")
+            if ripable_path.exists():
+                print(f"\nSKIPPING {ripable_path} as it already exists\n")
+            else:
+                self.handbrake(drive_path, ripable.disc_title, ripable.disc_chapters, str(ripable_path))
 
         print('\n\nRipping Complete\n\n')
 
