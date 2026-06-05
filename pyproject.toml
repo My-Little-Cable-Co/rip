@@ -5,8 +5,8 @@ description = ""
 authors = ["Andrew Duane <andrew.m.duane@gmail.com>"]
 
 [tool.poetry.dependencies]
-python = "^3.8"
-wheel = "^0.35.1"
+python = "^3.11"
+wheel = "^0.38.4"
 jsonschema = "^3.2.0"
 
 [tool.poetry.dev-dependencies]
