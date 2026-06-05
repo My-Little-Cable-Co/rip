@@ -42,6 +42,8 @@ class RippingGuide:
         validator = validator_class(RIPPING_GUIDE_SCHEMA)
         if not validator.is_valid(instance=ripping_guide_dict):
             print(ripping_guide_dict)
+            for error in sorted(validator.iter_errors(ripping_guide_dict), key=str):
+                print(error)
             print('ERROR: JSON did not adhere to Ripping Guide schema.')
             return None
 

@@ -49,6 +49,7 @@ class Rip:
             '-i', drive_path,
             '-o', filename
         ]
+        print(handbrake_process_arguments)
         print(f'\n\nNow Ripping: {filename}\n\n')
         subprocess.run(handbrake_process_arguments, text=True)
 
@@ -113,7 +114,11 @@ class Rip:
         for drive_path_candidate in drive_paths:
             print(f'Looking for a disc in {drive_path_candidate}...')
             result = subprocess.run(['dvd_info', '--json', drive_path_candidate], capture_output=True, text=True)
-            if result.stdout and not result.stderr:
+            if result.stderr:
+                print('WARNING: command `dvd_info --json {drive_path_candidate}` produced messages to stderr:')
+                print(result.stderr)
+                print('Attempting to press on anyway!')
+            if result.stdout:
                 drive_path = drive_path_candidate
                 dvd_info_output = result.stdout
                 dvd_info_output_json = ''.join([line for line in dvd_info_output.splitlines() if not line.startswith('libdvdread: ')])
