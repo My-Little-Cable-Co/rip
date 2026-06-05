@@ -76,7 +76,25 @@ class RippingGuideCreator:
                 self.print_title_and_chapter_info(show_chapters=False)
                 disc_title = input(f'What title of the disc contains episode {episode_number}? ')
                 self.print_title_and_chapter_info(only_title=disc_title)
-                disc_chapters = input(f'Which chapters of title {disc_title} make up episode {episode_number}? (example: 1-5) ')
+
+                for title_index, title in enumerate(self.dvd_info['tracks']):
+                    if str(title['track']) != disc_title:
+                        continue
+                    chapters_with_content = []
+                    for chapter_index, chapter in enumerate(self.dvd_info['tracks'][title_index]['chapters']):
+                        # collect all chapter numbers where the length is
+                        # > 2s
+                        length_segments = chapter['length'].split(':')
+                        length_in_seconds = (float(length_segments[0]) * 60 * 60) + (float(length_segments[1]) * 60) + float(length_segments[2])
+                        if length_in_seconds > 2:
+                            chapters_with_content.append(chapter['chapter'])
+                    default_chapters = str(chapters_with_content[0])
+                    if len(chapters_with_content) > 1:
+                       default_chapters = str(chapters_with_content[0]) + '-' + str(chapters_with_content[-1])
+                disc_chapters = input(f'Which chapters of title {disc_title} make up episode {episode_number}? ({default_chapters}) ')
+                if disc_chapters == "":
+                    disc_chapters = default_chapters
+
                 episode = {
                     'show_title': show_title,
                     'season': season,
