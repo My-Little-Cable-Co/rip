@@ -102,6 +102,7 @@ class Rip:
         drive_path = None
         disc_id = None
         disc_title = None
+        autorip = os.environ.get('RIP_AUTORIP', '0') == '1'
 
         print('Gathering disc information, this could take a moment.')
         for drive_path_candidate in DRIVE_PATH_CANDIDATES:
@@ -152,7 +153,10 @@ class Rip:
             for ripable in ripping_guide.ripables():
                 print(ripable)
 
-            rip_from_guide = input('\nRip the disc based on this guide? [y/n]').lower() == 'y'
+            if autorip:
+                rip_from_guide = True
+            else:
+                rip_from_guide = input('\nRip the disc based on this guide? [y/n]').lower() == 'y'
 
         if rip_from_guide:
             self.rip_from(ripping_guide, drive_path)
