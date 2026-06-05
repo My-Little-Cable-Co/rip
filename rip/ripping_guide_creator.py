@@ -22,7 +22,7 @@ class RippingGuideCreator:
         self.guide.set_disc_id(self.dvd_info['dvd']['dvdread id'])
 
         def ask_disc_composition() -> str:
-            print('Is this disc contain:')
+            print('Does this disc contain:')
             print('\n1) One or more movies')
             print('2) Episodes from a show')
             print('3) Some mixture of the above\n')
