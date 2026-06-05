@@ -38,6 +38,10 @@ class Rip:
             'HandBrakeCLI',
             '--preset', preset,
             '--decomb',
+
+            # uncomment for grayscale
+            #'--grayscale',
+
             '--markers',
             '--encoder', 'x264',
             '--title', title,
