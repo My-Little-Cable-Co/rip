@@ -52,6 +52,26 @@ class RippingGuideCreator:
         print("Now that that's out of the way, lets talk shows.")
         self.get_episode_data()
 
+    def ask_chapters(self, disc_title, subject):
+        chapters = []
+        for track in self.dvd_info['tracks']:
+            if str(track['track']) != disc_title:
+                continue
+            for chapter in track['chapters']:
+                hours, minutes, seconds = map(float, chapter['length'].split(':'))
+                if hours * 3600 + minutes * 60 + seconds > 2:
+                    chapters.append(str(chapter['chapter']))
+            break
+
+        default = ''
+        if chapters:
+            default = chapters[0] if len(chapters) == 1 else f'{chapters[0]}-{chapters[-1]}'
+        hint = default or 'example: 1-5'
+        while True:
+            answer = input(f'Which chapters of title {disc_title} make up {subject}? ({hint}) ').strip()
+            if answer or default:
+                return answer or default
+
     def get_episode_data(self):
         def ask_season() -> str:
             return input('Season #: ').strip().zfill(2)
@@ -77,23 +97,7 @@ class RippingGuideCreator:
                 disc_title = input(f'What title of the disc contains episode {episode_number}? ')
                 self.print_title_and_chapter_info(only_title=disc_title)
 
-                for title_index, title in enumerate(self.dvd_info['tracks']):
-                    if str(title['track']) != disc_title:
-                        continue
-                    chapters_with_content = []
-                    for chapter_index, chapter in enumerate(self.dvd_info['tracks'][title_index]['chapters']):
-                        # collect all chapter numbers where the length is
-                        # > 2s
-                        length_segments = chapter['length'].split(':')
-                        length_in_seconds = (float(length_segments[0]) * 60 * 60) + (float(length_segments[1]) * 60) + float(length_segments[2])
-                        if length_in_seconds > 2:
-                            chapters_with_content.append(chapter['chapter'])
-                    default_chapters = str(chapters_with_content[0])
-                    if len(chapters_with_content) > 1:
-                       default_chapters = str(chapters_with_content[0]) + '-' + str(chapters_with_content[-1])
-                disc_chapters = input(f'Which chapters of title {disc_title} make up episode {episode_number}? ({default_chapters}) ')
-                if disc_chapters == "":
-                    disc_chapters = default_chapters
+                disc_chapters = self.ask_chapters(disc_title, f'episode {episode_number}')
 
                 episode = {
                     'show_title': show_title,
@@ -118,7 +122,7 @@ class RippingGuideCreator:
             self.print_title_and_chapter_info(show_chapters=False)
             disc_title = input(f'What title of the disc contains the feature? ')
             self.print_title_and_chapter_info(only_title=disc_title)
-            disc_chapters = input(f'Which chapters of title {disc_title} make up the feature? (example: 1-5) ')
+            disc_chapters = self.ask_chapters(disc_title, 'the feature')
             feature = {
                 'feature_title': feature_title,
                 'filename': f'{feature_title}.m4v',
