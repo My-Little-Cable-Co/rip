@@ -1,5 +1,6 @@
 import json
 import os
+import shlex
 import subprocess
 import sys
 
@@ -34,16 +35,13 @@ class Rip:
         return requirements_met
 
     def handbrake(self, drive_path, title, chapters, filename, preset='Fast 480p30'):
+        options = shlex.split(os.environ.get('RIP_HANDBRAKE_OPTIONS', ''))
+        if not options:
+            options = ['--preset', preset, '--decomb', '--markers', '--encoder', 'x264']
+
         handbrake_process_arguments = [
             'HandBrakeCLI',
-            '--preset', preset,
-            '--decomb',
-
-            # uncomment for grayscale
-            #'--grayscale',
-
-            '--markers',
-            '--encoder', 'x264',
+            *options,
             '--title', title,
             '--chapters', chapters,
             '-i', drive_path,
