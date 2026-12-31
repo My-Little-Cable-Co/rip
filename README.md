@@ -130,7 +130,19 @@ model.
 
 - Look for existing ripping guides and use them if available (works locally
   now, will attempt to retrieve from the internet in the future)
-- Override HandBrake config with local preferences
+
+## HandBrake options
+
+Set `RIP_HANDBRAKE_OPTIONS` to replace the default encoding options. For
+example, to keep the defaults and add grayscale encoding:
+
+```sh
+export RIP_HANDBRAKE_OPTIONS='--preset "Fast 480p30" --decomb --markers --encoder x264 --grayscale'
+```
+
+The value is split into arguments using shell-style quoting without invoking
+a shell. Leave it unset or empty to use the defaults. The ripping guide and
+drive selection still supply the title, chapters, input and output paths.
 
 
 ## Installation
